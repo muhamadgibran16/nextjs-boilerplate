@@ -75,4 +75,5 @@ src/
 - **Server** (Server Component/Action): `import { serverApi } from "@/lib/api/server"` — meneruskan cookie user, base URL dari `API_URL`.
 - Proteksi route dua lapis: `src/proxy.ts` (redirect cepat berdasar cookie) dan `requireSession()` / `<AuthGuard>` (validasi ke backend). Route privat baru: tambahkan ke `matcher` di `proxy.ts`.
 - Yang masih TODO sesuai backend: nama cookie (`config/auth.ts`), endpoint `/auth/me` & `/auth/logout`, tipe `Session`, form & action `login`.
+
 # nextjs-boilerplate
