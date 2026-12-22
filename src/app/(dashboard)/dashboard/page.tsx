@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -13,8 +13,10 @@ export default function DashboardPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {["Users", "Orders", "Revenue"].map((label) => (
           <Card key={label}>
-            <CardTitle>{label}</CardTitle>
-            <CardDescription>—</CardDescription>
+            <CardHeader>
+              <CardTitle>{label}</CardTitle>
+              <CardDescription>—</CardDescription>
+            </CardHeader>
           </Card>
         ))}
       </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
 import { ROUTES } from "@/constants/routes";
 
@@ -17,15 +17,17 @@ export default function HomePage() {
     <section className="mx-auto max-w-5xl px-4 py-16">
       <h1 className="text-4xl font-bold tracking-tight">{siteConfig.name}</h1>
       <p className="text-foreground/70 mt-4 max-w-2xl">{siteConfig.description}</p>
-      <Link href={ROUTES.dashboard} className={buttonVariants({ className: "mt-8" })}>
+      <Link href={ROUTES.dashboard} className={buttonVariants({ size: "lg", className: "mt-8" })}>
         Buka Dashboard
       </Link>
 
       <div className="mt-16 grid gap-4 sm:grid-cols-2">
         {FEATURES.map((feature) => (
           <Card key={feature.title}>
-            <CardTitle>{feature.title}</CardTitle>
-            <CardDescription>{feature.description}</CardDescription>
+            <CardHeader>
+              <CardTitle>{feature.title}</CardTitle>
+              <CardDescription>{feature.description}</CardDescription>
+            </CardHeader>
           </Card>
         ))}
       </div>
